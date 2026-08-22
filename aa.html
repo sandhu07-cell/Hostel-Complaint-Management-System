@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hostel Complaint Management System | HostelHub SaaS Portal</title>
+    <meta name="description" content="Next-Gen Hostel Complaint Management & Maintenance Tracking System for Smart Campuses." />
+
+    <!-- Google Fonts (Poppins & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">
+    </script>
+
+
+ <!-- Link CSS file -->
+  <link rel="stylesheet" href="style.css">
+
+    <style>
+        
+    </style>
+</head>
+<body>
+
+<!-- Link JS file -->
+  <script src="script.js"></script>
+
+    <!-- Ambient Glowing Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Top Ticker Strip -->
+    <div class="top-ticker">
+        <div class="container" style="display:flex; justify-content:space-between; width:100%;">
+            <div><i class="fa-solid fa-bullhorn" style="color:var(--secondary-color);"></i> ⚡ Notice: Wi-Fi maintenance in Block B today 2:00 PM - 4:00 PM | Water Tank Cleaning on Sunday!</div>
+            <div style="display:flex; gap:1rem;">
+                <span><i class="fa-solid fa-cloud-sun"></i> Campus: 26°C Sunny</span>
+                <span><i class="fa-regular fa-clock"></i> <span id="live-clock">--:--:--</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="container nav-container">
+                <!-- Logo -->
+                <a href="#home" class="brand-logo">
+                    <div class="brand-logo-icon">
+                        <i class="fa-solid fa-building-user"></i>
+                    </div>
+                    <span>HostelHub</span>
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- Main Nav Links -->
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#categories" class="nav-link">Categories</a></li>
+                    <li><a href="#submit-complaint" class="nav-link">Lodge Complaint</a></li>
+                    <li><a href="#track-status" class="nav-link">Track Ticket</a></li>
+                    <li><a href="#student-dashboard" class="nav-link">Student Portal</a></li>
+                    <li><a href="#admin-dashboard" class="nav-link">Admin Portal</a></li>
+
+                    <!-- Auth Links (Signin / Signup) - hidden when logged in -->
+                    <li id="nav-auth-buttons">
+                        <a href="#login" class="nav-link" id="nav-signin-btn">Sign In</a>
+                        <a href="#signup" class="nav-link" id="nav-signup-btn">Sign Up</a>
+                    </li>
+
+                    <!-- Logout (hidden by default, shown when logged in) -->
+                    <li id="nav-logout-item" class="hidden">
+                        <span class="nav-user-greeting">👋 <span id="greeting-username">User</span></span>
+                        <a href="#" class="nav-link" id="nav-logout-btn" onclick="handleLogout()">
+                            <i class="fa-solid fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Theme Toggle -->
+                <div class="nav-controls">
+                    <button class="theme-moon-btn" id="theme-toggle" title="Toggle Light/Dark Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN APP VIEWS -->
+    <main>
+
+        <!-- LANDING HERO SECTION -->
+        <section id="home" class="view-section active">
+            <div class="container">
+                <div class="hero-centered">
+                    <h1 class="hero-main-title">
+                        Hostel Complaint<br>Management System
+                    </h1>
+                    <p class="hero-sub-text">
+                        Report hostel issues instantly and track complaint status in real time.
+                    </p>
+
+                    <div class="hero-btn-row">
+                        <a href="#submit-complaint" class="btn-register-main">
+                            <i class="fa-solid fa-circle-plus"></i> Register Complaint
+                        </a>
+                        <a href="#login" class="btn-outline-pill">
+                            Login
+                        </a>
+                        <a href="#signup" class="btn-outline-pill">
+                            Sign Up
+                        </a>
+                    </div>
+
+                    <!-- <div style="margin-top: 2rem;">
+                        <img src="assets/hero-illustration.svg" alt="Hostel Management Visual" style="width:100%; max-width:580px; height:auto; filter:drop-shadow(0 20px 30px rgba(0,0,0,0.5));">
+                    </div> -->
+                </div>
+
+                <!-- Quick Feature Cards -->
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-top:5rem;">
+                    <div class="glass-card">
+                        <i class="fa-solid fa-bolt" style="font-size:2rem; color:var(--secondary-color); margin-bottom:1rem;"></i>
+                        <h3>Automated Dispatch</h3>
+                        <p style="color:var(--text-muted);">Tickets are auto-routed to electricians, plumbers, and IT staff based on block numbers.</p>
+                    </div>
+                    <div class="glass-card">
+                        <i class="fa-solid fa-clock-rotate-left" style="font-size:2rem; color:var(--primary-color); margin-bottom:1rem;"></i>
+                        <h3>Real-Time Stepper</h3>
+                        <p style="color:var(--text-muted);">Interactive progress line showing when your ticket is assigned, inspected, and resolved.</p>
+                    </div>
+                    <div class="glass-card">
+                        <i class="fa-solid fa-shield-halved" style="font-size:2rem; color:var(--accent-color); margin-bottom:1rem;"></i>
+                        <h3>24/7 Warden Desk</h3>
+                        <p style="color:var(--text-muted);">Direct escalation for urgent medical, water, or security emergencies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: COMPLAINT CATEGORIES -->
+        <section id="categories" class="view-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Issue Categories</span>
+                    <h2 class="section-title">Select Complaint Category</h2>
+                    <p class="section-desc">Click any category below to immediately open and lodge a ticket.</p>
+                </div>
+
+                <div class="categories-grid">
+                    <div class="category-card" onclick="selectCategory('Electrical Issues')">
+                        <div class="category-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <h4>Electrical Issues</h4>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Lights, Fans, Sockets</span>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('Water Supply')">
+                        <div class="category-icon"><i class="fa-solid fa-droplet"></i></div>
+                        <h4>Water Supply</h4>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Taps, Leaks, Hot Water</span>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('Internet / Wi-Fi')">
+                        <div class="category-icon"><i class="fa-solid fa-wifi"></i></div>
+                        <h4>Internet / Wi-Fi</h4>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Router, Speed Issues</span>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('Mess Food')">
+                        <div class="category-icon"><i class="fa-solid fa-utensils"></i></div>
+                        <h4>Mess Food</h4>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Hygiene & Quality</span>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('Cleanliness')">
+                        <div class="category-icon"><i class="fa-solid fa-broom"></i></div>
+                        <h4>Cleanliness</h4>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Corridor, Dustbins</span>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('Furniture Damage')">
+                        <div class="category-icon"><i class="fa-solid fa-chair"></i></div>
+                        <h4>Furniture Damage</h4>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Desk, Chair, Bed</span>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('Washroom Problems')">
+                        <div class="category-icon"><i class="fa-solid fa-restroom"></i></div>
+                        <h4>Washroom Problems</h4>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Flush & Drainage</span>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('Security Issues')">
+                        <div class="category-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h4>Security Issues</h4>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Door Lock & Keycard</span>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('Noise Complaint')">
+                        <div class="category-icon"><i class="fa-solid fa-volume-high"></i></div>
+                        <h4>Noise Complaint</h4>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">Late Night Noise</span>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('Medical Emergency')">
+                        <div class="category-icon"><i class="fa-solid fa-kit-medical"></i></div>
+                        <h4>Medical Emergency</h4>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">First Aid & Desk</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: COMPLAINT REGISTRATION FORM -->
+        <section id="submit-complaint" class="view-section">
+            <div class="container" style="max-width:680px;">
+                <div class="section-header">
+                    <span class="section-subtitle">Lodge Ticket</span>
+                    <h2 class="section-title">Hostel Issue Registration</h2>
+                </div>
+
+                <form class="glass-card" id="complaint-form">
+                    <div class="form-group">
+                        <label class="form-label">Student Full Name</label>
+                        <input type="text" id="student-name" class="form-control" value="Alex Rivera" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Student ID</label>
+                        <input type="text" id="student-id" class="form-control" value="STU-88219" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Hostel Block</label>
+                        <select id="hostel-block" class="form-control">
+                            <option value="Block A - Girls Hostel">Block A - Girls Hostel</option>
+                            <option value="Block B - Boys Hostel" selected>Block B - Boys Hostel</option>
+                            <option value="Block C - Boys Hostel">Block C - Boys Hostel</option>
+                            <option value="Block D - PG Hostel">Block D - PG Hostel</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Room Number</label>
+                        <input type="text" id="room-number" class="form-control" value="304-B" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Complaint Category</label>
+                        <select id="complaint-category" class="form-control">
+                            <option value="Electrical Issues">Electrical Issues ⚡</option>
+                            <option value="Water Supply">Water Supply 💧</option>
+                            <option value="Internet / Wi-Fi" selected>Internet / Wi-Fi 📡</option>
+                            <option value="Mess Food">Mess Food 🍲</option>
+                            <option value="Cleanliness">Cleanliness 🧹</option>
+                            <option value="Furniture Damage">Furniture Damage 🪑</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Priority Level</label>
+                        <select id="complaint-priority" class="form-control">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium (Standard 24h)</option>
+                            <option value="High">High</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea id="complaint-desc" class="form-control" style="min-height:100px;" required>The Wi-Fi router on the 3rd floor is disconnecting every 5 minutes during evening study hours.</textarea>
+                    </div>
+                    <button type="submit" class="btn-register-main" style="width:100%; justify-content:center; margin-top:1.5rem;">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Ticket Now
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- SECTION: STATUS TRACKER -->
+        <section id="track-status" class="view-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Real-Time Tracker</span>
+                    <h2 class="section-title">Track Ticket Progression</h2>
+                </div>
+
+                <div style="max-width:600px; margin:0 auto 2.5rem auto; display:flex; gap:0.75rem;">
+                    <input type="text" id="track-search-input" class="form-control" value="HCMS-2026-8942" placeholder="Enter Complaint Ticket ID...">
+                    <button class="btn-register-main" id="track-search-btn" style="padding:0.7rem 1.5rem;">Track</button>
+                </div>
+
+                <div id="tracker-result-box" style="max-width:850px; margin:0 auto;"></div>
+            </div>
+        </section>
+
+        <!-- SECTION: STUDENT DASHBOARD -->
+        <section id="student-dashboard" class="view-section">
+            <div class="container">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap;">
+                    <div>
+                        <h2>Student Portal Dashboard</h2>
+                        <p style="color:var(--text-muted);">Welcome back, Alex Rivera (Room 304-B, Block B)</p>
+                    </div>
+                    <a href="#submit-complaint" class="btn-register-main" style="padding:0.6rem 1.4rem; font-size:0.9rem;">
+                        + Lodge New Ticket
+                    </a>
+                </div>
+
+                <div class="glass-card" style="margin-bottom:2rem;">
+                    <h3 style="margin-bottom:1rem;">My Complaints Queue</h3>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Assigned Staff</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-complaints-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: ADMIN DASHBOARD -->
+        <section id="admin-dashboard" class="view-section">
+            <div class="container">
+                <div style="margin-bottom:2rem;">
+                    <h2>Warden Admin Control Panel</h2>
+                    <p style="color:var(--text-muted);">Hostel Maintenance Management System</p>
+                </div>
+
+                <div class="admin-container-layout">
+                    <div class="admin-sidebar">
+                        <div class="sidebar-item active" onclick="switchAdminTab(0)"><i class="fa-solid fa-chart-line"></i> Dashboard</div>
+                        <div class="sidebar-item" onclick="switchAdminTab(1)"><i class="fa-solid fa-users"></i> Students</div>
+                        <div class="sidebar-item" onclick="switchAdminTab(2)"><i class="fa-solid fa-clipboard-list"></i> All Complaints</div>
+                        <div class="sidebar-item" onclick="switchAdminTab(3)"><i class="fa-solid fa-user-gear"></i> Maintenance Staff</div>
+                        <div class="sidebar-item" onclick="switchAdminTab(4)"><i class="fa-solid fa-file-invoice"></i> Reports</div>
+                        <div class="sidebar-item" onclick="switchAdminTab(5)"><i class="fa-solid fa-gear"></i> Settings</div>
+                    </div>
+
+                    <div>
+                        <div id="adm-tab-0" class="admin-tab-content active">
+                            <div class="glass-card" style="margin-bottom:1.5rem;">
+                                <h3 style="margin-bottom:1rem;">Live Complaint Queue</h3>
+                                <div class="table-responsive">
+                                    <table class="custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Ticket</th>
+                                                <th>Student</th>
+                                                <th>Block</th>
+                                                <th>Category</th>
+                                                <th>Priority</th>
+                                                <th>Status Control</th>
+                                                <th>Manage</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="admin-complaints-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="adm-tab-1" class="admin-tab-content">
+                            <div class="glass-card">
+                                <h3>Registered Resident Students</h3>
+                                <p style="color:var(--text-muted); margin-bottom:1rem;">Alex Rivera, Sophia Chen, Michael Brown, Emma Watson</p>
+                            </div>
+                        </div>
+
+                        <div id="adm-tab-2" class="admin-tab-content">
+                            <div class="glass-card">
+                                <h3>Full Complaints Database</h3>
+                                <p style="color:var(--text-muted);">All active and archived ticket records.</p>
+                            </div>
+                        </div>
+
+                        <div id="adm-tab-3" class="admin-tab-content">
+                            <div class="glass-card">
+                                <h3>Technician Roster</h3>
+                                <p style="color:var(--text-muted);">Robert Miller (Electrician), Kevin Vance (IT Lead), Sanitation Alpha</p>
+                            </div>
+                        </div>
+
+                        <div id="adm-tab-4" class="admin-tab-content">
+                            <div class="glass-card">
+                                <h3>Monthly SLA Performance Reports</h3>
+                                <button class="btn-outline-pill" style="padding:0.5rem 1.2rem;" onclick="window.print()">Print Report</button>
+                            </div>
+                        </div>
+
+                        <div id="adm-tab-5" class="admin-tab-content">
+                            <div class="glass-card">
+                                <h3>Warden System Settings</h3>
+                                <button class="btn-outline-pill" style="color:var(--danger-color);" onclick="resetDB()">Reset Database</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: SIGNUP -->
+        <section id="signup" class="view-section">
+            <div class="container" style="max-width:440px;">
+                <div class="glass-card">
+                    <h2 style="text-align:center; margin-bottom:1.5rem;">Create Account</h2>
+                    <form id="signup-form">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="signup-name" class="form-control" placeholder="e.g. Alex Rivera" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="signup-email" class="form-control" placeholder="campus@email.edu" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="signup-password" class="form-control" placeholder="Min 6 characters" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Student ID (optional)</label>
+                            <input type="text" id="signup-student-id" class="form-control" placeholder="e.g. STU-12345">
+                        </div>
+                        <button type="submit" class="btn-register-main" style="width:100%; justify-content:center; margin-top:0.5rem;">
+                            <i class="fa-solid fa-user-plus"></i> Sign Up
+                        </button>
+                        <p style="text-align:center; margin-top:1rem; color:var(--text-muted); font-size:0.9rem;">
+                            Already have an account? <a href="#login" style="color:var(--primary-color); font-weight:600;">Sign In</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: LOGIN -->
+        <section id="login" class="view-section">
+            <div class="container" style="max-width:440px;">
+                <div class="glass-card">
+                    <h2 style="text-align:center; margin-bottom:1.5rem;">Sign In</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="login-email" class="form-control" placeholder="campus@email.edu" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn-register-main" style="width:100%; justify-content:center; margin-top:0.5rem;">
+                            <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+                        </button>
+                        <p style="text-align:center; margin-top:1rem; color:var(--text-muted); font-size:0.9rem;">
+                            Don't have an account? <a href="#signup" style="color:var(--primary-color); font-weight:600;">Sign Up</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: ABOUT (kept for footer link) -->
+        <section id="about" class="view-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">About HostelHub</span>
+                    <h2 class="section-title">Campus Facilities Management</h2>
+                    <p class="section-desc">Empowering hostel residents with automated ticket routing and 24/7 staff dispatch.</p>
+                </div>
+                <div class="glass-card" style="max-width:800px; margin:0 auto;">
+                    <p style="color:var(--text-muted);">HostelHub is a next-generation complaint management platform designed for university hostels. It streamlines the process of reporting and resolving maintenance issues, ensuring a safe and comfortable living environment for all residents.</p>
+                    <br>
+                    <p style="color:var(--text-muted);"><strong>Key Features:</strong> Automated ticket routing, real-time status tracking, priority-based escalation, and comprehensive reporting for hostel administration.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: CONTACT (kept for footer link) -->
+        <section id="contact" class="view-section">
+            <div class="container" style="max-width:600px;">
+                <div class="section-header">
+                    <span class="section-subtitle">Support</span>
+                    <h2 class="section-title">Contact Warden Office</h2>
+                </div>
+                <form class="glass-card" id="contact-form">
+                    <div class="form-group">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-register-main" style="width:100%; justify-content:center;">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem;">
+                        <div class="brand-logo-icon" style="width:40px; height:40px; font-size:1.1rem;">
+                            <i class="fa-solid fa-building-user"></i>
+                        </div>
+                        <span style="font-size:1.3rem; font-weight:800; font-family:var(--font-heading);">HostelHub</span>
+                    </div>
+                    <p>Smart hostel complaint management for modern campuses. Track, resolve, and improve.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 style="margin-bottom:0.75rem;">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#submit-complaint">Lodge Complaint</a></li>
+                        <li><a href="#track-status">Track Ticket</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 style="margin-bottom:0.75rem;">Portals</h4>
+                    <ul class="footer-links">
+                        <li><a href="#student-dashboard">Student Portal</a></li>
+                        <li><a href="#admin-dashboard">Admin Portal</a></li>
+                        <li><a href="#login">Sign In</a></li>
+                        <li><a href="#signup">Sign Up</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 style="margin-bottom:0.75rem;">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#" onclick="showToast('📧 support@hostelhub.edu', 'info'); return false;">Email Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2026 HostelHub — Campus Complaint Management System.
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <!-- PRINTABLE RECEIPT MODAL -->
+    <div class="modal-overlay" id="receipt-modal">
+        <div class="modal-box">
+            <button class="modal-close-btn" onclick="closeModal('receipt-modal')"><i class="fa-solid fa-xmark"></i></button>
+            <h3 style="color:var(--primary-color);">Ticket Pass Receipt</h3>
+            <p id="receipt-details-text" style="margin:1rem 0; color:var(--text-muted);"></p>
+            <button class="btn-register-main" onclick="window.print()">Print Ticket</button>
+        </div>
+    </div>
+
+    <script>
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="refresh" content="5; url=aa.html">
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="2;url=aa.html">
+  <title>Loader</title>
+  <style>
+    .container {
+      width: 400px;
+      height: 25px;
+      margin: auto;
+      border: 2px solid navy;
+      position: relative;
+    }
+
+    .bar {
+      height: 100%;
+      width: 0%; 
+      background-color: green;
+      animation: fillBar 2s linear forwards; 
+    }
+
+    @keyframes fillBar {
+      0%   { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .load {
+      width: 400px;
+      margin: auto;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="bar"></div>
+  </div>
+  <div class="load">Loading.......</div>
+</body>
+</html>
